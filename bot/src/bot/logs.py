@@ -1,5 +1,5 @@
 import logging.config
-from telegram.error import NetworkError
+from telegram.error import NetworkError, Conflict
 from telegram import Update
 from telegram.ext import CallbackContext
 import traceback
@@ -52,6 +52,8 @@ async def error(update: Update, context: CallbackContext) -> None:
     """
     if isinstance(context.error, (NetworkError)):
         logger.error(f'Błąd sieci: {context.error}')
+    elif isinstance(context.error, Conflict):
+        logger.error(f'Błąd konfliktu: {context.error}')
     else:
         tb = traceback.format_exception(context.error)
         error_message = ''.join(tb)
