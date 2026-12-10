@@ -18,6 +18,8 @@ class HowMuchTimeLeftCommand(SlashCommand):
         event_date = datetime.datetime.strptime(event_date_str, "%Y-%m-%d").date()
         days_left = (event_date - datetime.date.today()).days
         match days_left:
+            case d if d <= -20:
+                return await update.message.reply_text(f"Daj mi odpocząć co?")
             case d if d <= -5:
                 return await update.message.reply_text(f"Konwent już się zakończył :(")
             case d if d <= 0:

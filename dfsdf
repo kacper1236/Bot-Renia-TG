@@ -1,0 +1,35 @@
+[33mcommit 2e1880e209b7f8ad52ecc85511f7e4a6298ca825[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: kacper1236 <kacper2486@gmail.com>
+Date:   Sun Oct 18 14:24:01 2026 +0200
+
+    Fix error 'BadGateway' in logs
+
+[1mdiff --git a/bot/src/bot/logs.py b/bot/src/bot/logs.py[m
+[1mindex b58d8f0..be98675 100644[m
+[1m--- a/bot/src/bot/logs.py[m
+[1m+++ b/bot/src/bot/logs.py[m
+[36m@@ -1,10 +1,9 @@[m
+ import logging.config[m
+[31m-[m
+[32m+[m[32mfrom telegram.error import NetworkError[m
+ from telegram import Update[m
+ from telegram.ext import CallbackContext[m
+ import traceback[m
+ [m
+[31m-[m
+ # jak potrzebne będzie coś bardziej customowe[m
+ logging_config = {[m
+     "version": 1,[m
+[36m@@ -51,6 +50,9 @@[m [masync def error(update: Update, context: CallbackContext) -> None:[m
+     context[m
+         Obiekt `telegram.ext.CallbackContext`, który zawiera głównie podane argumenty.[m
+     """[m
+[31m-    tb = traceback.format_exception(context.error)[m
+[31m-    error_message = ''.join(tb)[m
+[31m-    logger.error(f'Błąd: {error_message}')[m
+[32m+[m[32m    if isinstance(context.error, (NetworkError)):[m
+[32m+[m[32m        logger.error(f'Błąd sieci: {context.error}')[m
+[32m+[m[32m    else:[m
+[32m+[m[32m        tb = traceback.format_exception(context.error)[m
+[32m+[m[32m        error_message = ''.join(tb)[m
+[32m+[m[32m        logger.error(f'Błąd: {error_message}')[m
